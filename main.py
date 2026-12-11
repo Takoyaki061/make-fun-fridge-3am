@@ -128,8 +128,8 @@ NAVY_T   = C("#141c3a")
 NAVY_B   = C("#05070f")
 FRAME    = C("#2e4a56")
 FRAME_HI = C("#4d7484")
-ICE_T    = C("#e8f6f8")
-ICE_B    = C("#a9cdd8")
+ICE_T    = C("#cfe9f0")
+ICE_B    = C("#7fa9ba")
 SHELF    = C("#cfe7ec")
 SHELF_ED = C("#7fa8b5")
 BULB     = C("#ffe9a8")
@@ -283,7 +283,7 @@ def milk_dealer(cv, cx, top):
              (cx + w/2, top + 44)], C("#e3f2f7"))
     cv.line(cx - 26, top, cx + 26, top, 7, MILK_BL)
     cv.rect(cx - w/2, top + h - 46, cx + w/2, top + h, MILK_BL)
-    for dx, dy, r in ((-40, 158, 14), (42, 132, 11), (-44, 96, 9)):
+    for dx, dy, r in ((-40, 158, 14), (42, 132, 11)):
         cv.circle(cx + dx, top + dy, r, INK, 215)              # cow spots
     # visor
     cv.ellipse(cx, top + 62, 58, 17, FELT_D)
@@ -294,9 +294,12 @@ def milk_dealer(cv, cx, top):
     cv.poly([(cx, top + 140), (cx - 26, top + 128), (cx - 26, top + 152)], RED)
     cv.poly([(cx, top + 140), (cx + 26, top + 128), (cx + 26, top + 152)], RED)
     cv.circle(cx, top + 140, 8, C("#b51f2d"))
-    # arms spread over the table, one holding a card
-    cv.line(cx - w/2, top + 120, cx - 128, top + 176, 16, WHITE)
-    cv.line(cx + w/2, top + 120, cx + 128, top + 168, 16, WHITE)
+    # arms spread over the table, one holding a card (ink outline so the
+    # white carton arms read against the pale fridge wall)
+    cv.line(cx - w/2, top + 120, cx - 128, top + 176, 21, C("#9dbfca"))
+    cv.line(cx + w/2, top + 120, cx + 128, top + 168, 21, C("#9dbfca"))
+    cv.line(cx - w/2, top + 120, cx - 128, top + 176, 14, WHITE)
+    cv.line(cx + w/2, top + 120, cx + 128, top + 168, 14, WHITE)
     cv.circle(cx - 130, top + 178, 12, WHITE)
     cv.circle(cx + 130, top + 170, 12, WHITE)
     card(cv, cx + 142, top + 158, 34, 48, 0.35, "spade")
@@ -340,9 +343,9 @@ def draw():
     cv.rrect(168, 88, 842, 922, 30, ICE_B)
     cv.vgrad(168 * SS, 88 * SS, 842 * SS, 922 * SS, ICE_T, ICE_B)
     # inner side walls
-    cv.poly([(168, 88), (206, 122), (206, 888), (168, 922)], C("#bcd9e2"))
-    cv.poly([(842, 88), (804, 122), (804, 888), (842, 922)], C("#9fc3d0"))
-    cv.poly([(168, 88), (842, 88), (804, 122), (206, 122)], C("#cfe6ec"))
+    cv.poly([(168, 88), (206, 122), (206, 888), (168, 922)], C("#9dbfca"))
+    cv.poly([(842, 88), (804, 122), (804, 888), (842, 922)], C("#7fa5b3"))
+    cv.poly([(168, 88), (842, 88), (804, 122), (206, 122)], C("#b4d2dc"))
 
     # open door edge on the right, with jars in its racks
     cv.poly([(882, 70), (952, 118), (952, 906), (882, 952)], C("#3d5f6d"))
@@ -373,9 +376,6 @@ def draw():
     egg(cv, 292, 262, 34, hat="party")
     egg(cv, 362, 254, 37)
     egg(cv, 432, 262, 34, hat="cap")
-    jar(cv, 566, 226, 76, 106, C("#c9184a"), YELLOW)           # jam jar
-    eyes(cv, 566, 282, 17, 11)
-    mouth_o(cv, 566, 304, 7)
     # cheese wedge spectator, leaning in
     cv.poly([(640, 332), (776, 332), (776, 252)], CHEESE)
     cv.poly([(640, 332), (776, 332), (776, 306), (676, 306)], C("#f4b942"))
@@ -386,7 +386,7 @@ def draw():
     # ---- hanging bulb + glow cone (behind the players) ----------------
     cv.line(512, 122, 512, 168, 6, INK)
     cv.rrect(496, 162, 528, 186, 6, INK)
-    cv.poly([(512, 196), (252, 640), (772, 640)], GLOW, 52)
+    cv.poly([(512, 196), (252, 640), (772, 640)], GLOW, 68)
     cv.circle(512, 214, 74, GLOW, 60)
     cv.circle(512, 214, 46, GLOW, 90)
     cv.circle(512, 214, 30, BULB)
@@ -394,7 +394,7 @@ def draw():
 
     # ---- milk dealer behind the table ---------------------------------
     cv.ellipse(512, 566, 96, 20, INK, 60)
-    milk_dealer(cv, 512, 300)
+    milk_dealer(cv, 512, 352)
 
     # ---- back pickles ---------------------------------------------------
     pickle(cv, 372, 392, 168, 40, grin=True)
@@ -440,7 +440,7 @@ def draw():
     cv.rect(206, 724, 804, 740, SHELF)
     cv.rect(206, 740, 804, 748, SHELF_ED)
     # leftover tub peeking, carrot asleep, ketchup on guard duty
-    cv.rrect(248, 806, 392, 892, 16, C("#b8e0ea"), 235)
+    cv.rrect(248, 806, 392, 892, 16, C("#8fc7d8"))
     cv.rrect(240, 788, 400, 814, 12, MILK_BL)
     eyes(cv, 320, 844, 26, 16)
     mouth_o(cv, 320, 872, 9)
