@@ -134,8 +134,8 @@ SHELF    = C("#cfe7ec")
 SHELF_ED = C("#7fa8b5")
 BULB     = C("#ffe9a8")
 GLOW     = C("#ffdf8e")
-FELT     = C("#177a4c")
-FELT_D   = C("#0e5c39")
+FELT     = C("#0b4f36")
+FELT_D   = C("#073d29")
 WOOD     = C("#7a4a2b")
 WOOD_D   = C("#57331c")
 PICKLE   = C("#49a84f")
@@ -408,7 +408,8 @@ def draw():
     cv.ellipse(512, 610, 268, 84, FELT)
     cv.ellipse(512, 606, 268, 80, FELT, 255)
     cv.arc(512, 610, 238, 68, 0, math.pi * 2, 4, C("#ffffff"), 70)
-    cv.ellipse(512, 596, 150, 44, GLOW, 42)                    # bulb pool
+    cv.ellipse(512, 596, 170, 50, GLOW, 58)                    # bulb pool
+    cv.ellipse(512, 588, 104, 34, GLOW, 66)                   # spotlight on pot
 
     # the pot + cards + chips on the felt
     cake_slice(cv, 512, 566, 1.0)
